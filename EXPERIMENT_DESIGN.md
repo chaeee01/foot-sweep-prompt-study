@@ -77,7 +77,7 @@ Each foot touches down just in front of the body and, while it is on the ground,
 |---|---|
 | 영상 생성 모델 | `gemini-omni-1.1-flash`, 참조 그림을 첫 프레임으로 고정 |
 | 영상 길이 | 10초, 24 fps, 240프레임 |
-| 파이프라인 | [Video2UnityAvatar-Pipeline](https://github.com/chaeee01/Video2UnityAvatar-Pipeline). 96편 모두 같은 커밋, 같은 설정. 설계 시점의 `main`은 `44f338c`이며, 실제로 쓴 커밋 번호는 생성 시작 시 이 문서에 기록 |
+| 파이프라인 | [Video2UnityAvatar-Pipeline](https://github.com/chaeee01/Video2UnityAvatar-Pipeline). 96편 모두 같은 커밋, 같은 설정. 설계 시점의 `main`은 `44f338c`. **실제로 쓴 커밋은 `90ee10c`** (2026-12-04 기록. `44f338c`와 `scripts/` 차이 없음) |
 | 동작 역할 | 96편 모두 이동 동작(`role = move`)으로 판정 |
 | 통과 기준 | 발 쓸기 속도 −0.45 이하 통과, −0.20 초과 실패 |
 | 도입부 처리 | 서 있는 도입부를 자르는 처리는 **쓰지 않는다**. 96편 모두 10초 전체를 굽는다. 발 쓸기 속도 계산이 처음 1초를 제외하는 것 외에 다른 구간 선택은 없다 |
@@ -150,3 +150,7 @@ ground_first, ground_last, stretch_count, stretch_longest, rater1, rater2, note
 - 2026-12-04: 도입부 처리를 "쓰지 않는다"로 확정. 영상 생성 전. 이유: 제작 때 쓴 도입부 자르기 스크립트가 파이프라인 저장소에 없어 새 영상에 같은 방식으로 적용할 수 없다.
 
 - 2026-12-04: 제작 프롬프트 원문을 확인하고 세 가지를 바로잡음. (1) 접지 중 움직임 묘사 문장에 빠져 있던 뒷부분(`; the trailing leg extends ...`)을 넣어 제작 때의 문장과 같게 함. (2) 고정 부분을 "반드시 들어갈 문장 네 개"로 적었던 것을, 11-02 제작 프롬프트에서 접지 문장 하나를 뺀 것으로 구체화함. (3) 요인 문장을 넣는 자리를 제작 때와 같은 자리로 정함.
+
+아래는 영상 생성을 시작한 뒤의 기록입니다.
+
+- 2026-12-04: walker 32편 생성과 처리. 실제로 쓴 파이프라인 커밋(`90ee10c`)을 기록함. 조건, 측정 항목, 분석 방법은 바꾸지 않음. 기록 항목의 `stretch_count`는 판정 파일에 5% · 10% 기준의 두 값으로 나와 `stretch_max05` · `stretch_max10` 두 열로 적고, 판정 파일에 있는 세부 판정 열을 덧붙임. 중간 결과는 [results/README.md](results/README.md).
