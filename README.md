@@ -74,8 +74,8 @@ s_f = median over t in C_f of ( u_f(t) · d ) / H
 | 항목 | 상태 | 위치 |
 |---|---|---|
 | 실험 설계 | 완료 (2026-12-04) | `EXPERIMENT_DESIGN.md` |
-| 요인 문장과 조건 조합 | 완료 | `prompts/` |
-| 프롬프트 시트 96행 | 예정 | `prompts/` |
+| 고정 부분 6개 · 요인 문장 · 조건 조합 | 완료 (2026-12-04) | `prompts/` |
+| 프롬프트 시트 96행 | 완료 (2026-12-04) | `prompts/sheet_96.csv` |
 | 실험 1 결과 | 예정 | `results/` |
 | 분석 스크립트와 그림 | 예정 | `analysis/`, `figures/` |
 | 유니티 측정 스크립트와 실험 2 결과 | 예정 | `unity/`, `results/` |

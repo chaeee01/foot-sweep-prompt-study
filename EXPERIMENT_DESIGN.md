@@ -44,7 +44,7 @@
 
 ### 요인 문장
 
-제작에서 실제로 쓴 문장을 그대로 사용합니다.
+접지 중 움직임 묘사는 제작에서 쓴 문장 그대로이고, 부정 지시는 이전 프롬프트의 구절을 독립된 문장으로 옮긴 것입니다. 자세한 출처는 [prompts/README.md](prompts/README.md)에 있습니다.
 
 부정 지시 (조건 나, 라):
 
@@ -55,23 +55,21 @@ Every foot plants firmly with no sliding.
 접지 중 움직임 묘사 (조건 다, 라):
 
 ```
-Each foot touches down just in front of the body and, while it is on the ground, is pushed straight back underneath the hips and out behind the body before it lifts again, exactly like running on a moving treadmill belt.
+Each foot touches down just in front of the body and, while it is on the ground, is pushed straight back underneath the hips and out behind the body before it lifts again, exactly like running on a moving treadmill belt; the trailing leg extends far back at the end of every stride.
 ```
 
-걷기에서는 마지막 구절만 `exactly like walking on a moving treadmill belt`로 바꿉니다.
+걷기에서는 `running`을 `walking`으로, `far back`을 `back`으로 바꿉니다.
 
 ### 고정 부분
 
-모든 조건에 공통으로 들어가는 부분입니다. 캐릭터별 기존 프롬프트에서 발의 접지나 미끄러짐을 말하는 문장을 모두 뺀 것입니다. "발이 같은 자리에 착지한다"는 문장도 뺍니다. 다음 문장은 반드시 포함합니다.
+모든 조건에 공통으로 들어가는 부분입니다. 2026-11-02 제작에서 같은 모델로 걷기 · 달리기를 만들 때 쓴 프롬프트를 캐릭터와 동작별로 그대로 가져오고, 두 곳만 바꿨습니다.
 
-```
-Plain solid gray studio background.
-Only this one figure, alone in the frame.
-Fixed camera, no camera movement, no pan, no zoom, no cuts.
-The whole body from the top of the head to the soles of the feet stays inside the frame in every frame.
-```
+- `Believable weight and foot contact.` 문장을 뺍니다. 발 접지를 말하는 문장이라 요인 문장과 섞입니다.
+- 끝의 길이 표기를 생성 스크립트가 요구하는 `Requested clip length: 10 seconds.`로 바꿉니다.
 
-문장 순서는 항상 고정 부분 → 부정 지시 → 접지 중 움직임 묘사입니다.
+고정 부분에는 고정 카메라, 단색 배경, 전신 노출, 인물 한 명이라는 조건과 함께 **제자리 이동 지시**와 **목표 이동 속도 문단**이 남아 있습니다. 네 조건에 똑같이 들어갑니다. 전문은 `prompts/fixed/`에 있습니다.
+
+요인 문장은 제작 때와 같은 자리(`the hips remain centered while the feet cycle.` 바로 뒤)에 넣고, 둘 다 넣을 때는 부정 지시 → 접지 중 움직임 묘사 순서입니다.
 
 ### 생성과 처리 설정
 
@@ -131,6 +129,7 @@ ground_first, ground_last, stretch_count, stretch_longest, rater1, rater2, note
 | 영상 생성 모델 한 종 | 다른 모델에 일반화할 수 없음 | 한계로 명시 |
 | 비공개 모델의 판 변경 | 실험 도중 결과가 달라질 수 있음 | 생성 날짜를 기록하고 가능한 짧은 기간에 생성 |
 | 단일 시점 동작 복원의 오차 | 발 쓸기 속도 자체에 오차가 있음 | 실험 3의 사람 판정과 비교 |
+| 고정 부분의 제자리 이동 · 목표 속도 지시 | 이 지시가 없는 프롬프트에서는 효과가 다를 수 있음 | 주장 범위를 이 고정 부분으로 한정. 전문 공개 |
 | 요인 문장이 한 가지 표현뿐 | 문구가 아니라 그 문장의 효과일 수 있음 | 주장 범위를 이 두 문장으로 한정 |
 | 서 있는 도입부가 1초보다 긴 영상 | 접지 프레임에 정지 구간이 섞여 발 쓸기 속도가 0 쪽으로 치우침 | 구간을 따로 고르지 않고 그대로 측정. 영상마다 도입부 길이를 `note`에 기록하고, 첫 묶음에서 빈도를 확인해 보고 |
 | 좀비 캐릭터의 걸음 | 일반적인 보행과 다를 수 있음 | 캐릭터별 결과를 따로 보고 |
@@ -145,5 +144,9 @@ ground_first, ground_last, stretch_count, stretch_longest, rater1, rater2, note
 
 ## 변경 기록
 
+모두 영상 생성 전의 변경입니다.
+
 - 2026-12-04: 최초 작성. 영상 생성 전.
 - 2026-12-04: 도입부 처리를 "쓰지 않는다"로 확정. 영상 생성 전. 이유: 제작 때 쓴 도입부 자르기 스크립트가 파이프라인 저장소에 없어 새 영상에 같은 방식으로 적용할 수 없다.
+
+- 2026-12-04: 제작 프롬프트 원문을 확인하고 세 가지를 바로잡음. (1) 접지 중 움직임 묘사 문장에 빠져 있던 뒷부분(`; the trailing leg extends ...`)을 넣어 제작 때의 문장과 같게 함. (2) 고정 부분을 "반드시 들어갈 문장 네 개"로 적었던 것을, 11-02 제작 프롬프트에서 접지 문장 하나를 뺀 것으로 구체화함. (3) 요인 문장을 넣는 자리를 제작 때와 같은 자리로 정함.

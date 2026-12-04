@@ -1,0 +1,9 @@
+Plain motion reference footage, not cinematic. Fixed camera, no pan, zoom, cuts or transitions. The very first frame is already the same wide full-body shot as the reference image. Full-body three-quarter view, with head, hands and feet visible throughout. Plain solid gray studio background, even lighting and soft shadow. Exactly the same person, face, proportions and clothing as the character reference image. Matte fabric. Generate a continuous in-place locomotion cycle facing one constant direction. The reference gameplay supplies body movement only, not its camera, environment, UI or combat.
+
+A tall, long-limbed zombie character with inward-bent wrists and hooked fingers. Keep an unsettling relatively upright posture and angular limb shapes, while allowing continuous hip, knee and ankle movement.
+
+Run while holding both hands forward at chest height, elbows slightly bent and wrists loose. Lean into the pursuit and use quicker alternating steps. Sustain the forward reach throughout; do not add a grab, bite, attack or athletic arm pumping.
+
+Target game movement speed: approximately 4 world units per second. This is translation speed, not a 4x playback multiplier. Match stride length and cadence to that target at normal playback. Generate in place for engine-driven movement; the hips remain centered while the feet cycle.
+
+Begin already moving and continue the same gait for the entire 10-second clip. Aim for a seamless loop with matching first and last gait phases. No start-up, stop, turn, attack, fall, extra person or extra limbs. Requested clip length: 10 seconds.
