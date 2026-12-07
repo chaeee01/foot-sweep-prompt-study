@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 352" width="860" height="352" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12">
+<rect width="860" height="352" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#191919"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9541a"/></marker></defs>
+<rect x="55" y="34" width="150" height="56" rx="6" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="130.0" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">참조 그림</text>
+<text x="130.0" y="77" text-anchor="middle" font-size="11" fill="#666666">캐릭터 그림 한 장</text>
+<line x1="208" y1="62.0" x2="252" y2="62.0" stroke="#191919" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="255" y="34" width="150" height="56" rx="6" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="330.0" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">영상 생성</text>
+<text x="330.0" y="77" text-anchor="middle" font-size="11" fill="#666666">프롬프트, 10초</text>
+<line x1="408" y1="62.0" x2="452" y2="62.0" stroke="#191919" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="455" y="34" width="150" height="56" rx="6" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="530.0" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">분할</text>
+<text x="530.0" y="77" text-anchor="middle" font-size="11" fill="#666666">SAM 2</text>
+<line x1="608" y1="62.0" x2="652" y2="62.0" stroke="#191919" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="530.0" y1="90" x2="530.0" y2="102" stroke="#257de0" stroke-width="1.5"/>
+<rect x="468.0" y="102" width="124" height="24" rx="12" fill="#eef4fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="530.0" y="118" text-anchor="middle" font-size="11" fill="#191919"><tspan font-weight="600" fill="#257de0">검수</tspan>　분할 영역의 품질</text>
+<rect x="655" y="34" width="150" height="56" rx="6" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="730.0" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">동작 복원</text>
+<text x="730.0" y="77" text-anchor="middle" font-size="11" fill="#666666">WHAM → SMPL 매개변수</text>
+<line x1="730.0" y1="90" x2="730.0" y2="102" stroke="#257de0" stroke-width="1.5"/>
+<rect x="676.0" y="102" width="108" height="24" rx="12" fill="#eef4fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="730.0" y="118" text-anchor="middle" font-size="11" fill="#191919"><tspan font-weight="600" fill="#257de0">검수</tspan>　추적의 연속성</text>
+<rect x="55" y="196" width="150" height="56" rx="6" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="130.0" y="220" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">형상 생성</text>
+<text x="130.0" y="239" text-anchor="middle" font-size="11" fill="#666666">TRELLIS.2</text>
+<line x1="208" y1="224.0" x2="252" y2="224.0" stroke="#191919" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="255" y="196" width="150" height="56" rx="6" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="330.0" y="220" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">골격 결합</text>
+<text x="330.0" y="239" text-anchor="middle" font-size="11" fill="#666666">SMPL 정렬, 가중치 옮김</text>
+<line x1="408" y1="224.0" x2="452" y2="224.0" stroke="#191919" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="330.0" y1="252" x2="330.0" y2="264" stroke="#257de0" stroke-width="1.5"/>
+<rect x="272.0" y="264" width="116" height="24" rx="12" fill="#eef4fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="330.0" y="280" text-anchor="middle" font-size="11" fill="#191919"><tspan font-weight="600" fill="#257de0">검수</tspan>　골격 결합 오차</text>
+<rect x="455" y="196" width="150" height="56" rx="6" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="530.0" y="220" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">굽기</text>
+<text x="530.0" y="239" text-anchor="middle" font-size="11" fill="#666666">동작 적용, 파일 내보내기</text>
+<line x1="608" y1="224.0" x2="652" y2="224.0" stroke="#191919" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="530.0" y1="252" x2="530.0" y2="264" stroke="#257de0" stroke-width="1.5"/>
+<rect x="420.0" y="264" width="220" height="24" rx="12" fill="#eef4fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="530.0" y="280" text-anchor="middle" font-size="11" fill="#191919"><tspan font-weight="600" fill="#257de0">검수</tspan>　늘어남 · 바닥 높이 · 발 쓸기 속도</text>
+<rect x="655" y="196" width="150" height="56" rx="6" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="730.0" y="220" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">유니티</text>
+<text x="730.0" y="239" text-anchor="middle" font-size="11" fill="#666666">이동 속도 v* 설정</text>
+<path d="M808,62.0 H833 V160 H28 V224.0 H52" fill="none" stroke="#191919" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M530.0,288 V322 H12 V14 H330.0 V31" fill="none" stroke="#d9541a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#b)"/>
+<text x="518.0" y="339" text-anchor="end" font-size="11" fill="#d9541a">발 쓸기 속도가 기준에 못 미치면 프롬프트를 고쳐 다시 생성</text>
+</svg>
