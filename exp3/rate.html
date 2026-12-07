@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>이동 동작 평가</title>
+<style>
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin: 0; background: #f4f4f4; color: #191919; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  p, li { line-height: 1.6; }
+  video { width: 100%; max-width: 640px; background: #dcdfe3; display: block; margin: 12px auto; }
+  .row { display: flex; gap: 12px; justify-content: center; margin: 16px 0; }
+  button { font-size: 17px; padding: 12px 28px; border: 1px solid #888; border-radius: 6px; background: #fff; cursor: pointer; }
+  button.ok { border-color: #257de0; } button.no { border-color: #f47230; }
+  button:disabled { opacity: .4; cursor: default; }
+  input { font-size: 16px; padding: 8px; width: 220px; }
+  #prog { text-align: center; color: #666; }
+  .hide { display: none; }
+</style>
+<main>
+  <section id="intro">
+    <h1>이동 동작 평가</h1>
+    <p>게임 캐릭터가 걷거나 달리는 영상 <b id="n"></b>편을 한 편씩 봅니다. 영상은 약 10초이고 반복 재생됩니다.</p>
+    <p><b>질문은 하나입니다. "게임에서 이동 동작으로 쓸 수 있는가?"</b></p>
+    <ul>
+      <li>캐릭터가 이 속도로 이동할 때, 걸음이 바닥과 맞아 보이면 <b>사용 가능</b>, 발이 바닥에서 미끄러지거나 제자리걸음처럼 보여 쓰기 어렵다면 <b>사용 불가</b>를 누릅니다.</li>
+      <li>바닥의 격자는 발이 미끄러지는지 보기 위한 것입니다. 카메라는 캐릭터를 같은 속도로 따라갑니다.</li>
+      <li>얼굴이나 옷의 생김새, 동작의 개성(좀비다운 걸음)은 평가하지 않습니다.</li>
+      <li>영상 처음에 캐릭터가 잠시 서 있는 구간이 있을 수 있습니다. 걷거나 달리기 시작한 뒤를 보고 판단합니다.</li>
+      <li>영상을 한 번은 끝까지 본 뒤에 답할 수 있습니다. 답한 뒤에는 되돌릴 수 없습니다.</li>
+      <li>몇 편은 두 번 나옵니다. 중간에 창을 닫아도 같은 이름으로 다시 열면 이어서 할 수 있습니다.</li>
+    </ul>
+    <p>평가자 이름(별명도 됩니다): <input id="name"> <button id="start">시작</button></p>
+  </section>
+  <section id="work" class="hide">
+    <p id="prog"></p>
+    <video id="v" loop muted playsinline autoplay></video>
+    <div class="row">
+      <button class="ok" id="ok" disabled>사용 가능</button>
+      <button class="no" id="no" disabled>사용 불가</button>
+    </div>
+  </section>
+  <section id="done" class="hide">
+    <h1>끝났습니다. 고맙습니다.</h1>
+    <p>아래 버튼으로 결과 파일을 저장해 전달해 주세요.</p>
+    <p><button id="save">결과 파일 저장</button></p>
+  </section>
+</main>
+<script src="videos/list.js"></script>
+<script>
+// list.js 가 window.FSPS_VIDEOS = ["v001", ...] 를 넣는다. 영상 이름에는 조건이 드러나지 않는다.
+const V = window.FSPS_VIDEOS, DUP = window.FSPS_DUP || [];
+document.getElementById('n').textContent = V.length + DUP.length;
+const $ = id => document.getElementById(id);
+let who, order, ans, i, t0, seen;
+
+function rng(seedStr) {            // 이름으로 씨앗을 정해 평가자마다 다른 순서, 다시 열어도 같은 순서
+  let h = 2166136261; for (const c of seedStr) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) / 4294967296); };
+}
+function shuffle(a, r) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+
+$('start').onclick = () => {
+  who = $('name').value.trim(); if (!who) return;
+  const r = rng('fsps3:' + who);
+  order = shuffle(V.map(v => ({ v, dup: 0 })), r);
+  // 중복은 뒤쪽 절반에 섞어 넣는다
+  for (const d of DUP) order.splice(Math.floor(order.length / 2 + r() * order.length / 2), 0, { v: d, dup: 1 });
+  ans = JSON.parse(localStorage.getItem('fsps3:' + who) || '[]');
+  i = ans.length;
+  $('intro').classList.add('hide'); $('work').classList.remove('hide'); show();
+};
+function show() {
+  if (i >= order.length) { $('work').classList.add('hide'); $('done').classList.remove('hide'); return; }
+  $('prog').textContent = (i + 1) + ' / ' + order.length;
+  seen = false; $('ok').disabled = $('no').disabled = true;
+  const v = $('v'); v.src = 'videos/' + order[i].v + '.mp4'; v.play(); t0 = performance.now();
+}
+$('v').addEventListener('timeupdate', e => {       // 한 번은 끝까지 본 뒤에 답할 수 있다
+  const v = e.target;
+  if (!seen && v.duration && v.currentTime > v.duration - 0.6) { seen = true; $('ok').disabled = $('no').disabled = false; }
+});
+function answer(a) {
+  ans.push({ idx: i + 1, video: order[i].v, dup: order[i].dup, answer: a, sec: Math.round((performance.now() - t0) / 100) / 10, at: new Date().toISOString() });
+  localStorage.setItem('fsps3:' + who, JSON.stringify(ans)); i++; show();
+}
+$('ok').onclick = () => answer('usable'); $('no').onclick = () => answer('not_usable');
+$('save').onclick = () => {
+  const rows = ['rater,idx,video,dup,answer,sec,at'].concat(ans.map(a => [who, a.idx, a.video, a.dup, a.answer, a.sec, a.at].join(',')));
+  const u = URL.createObjectURL(new Blob([rows.join('\n') + '\n'], { type: 'text/csv' }));
+  const l = document.createElement('a'); l.href = u; l.download = 'fsps_exp3_' + who + '.csv'; l.click();
+};
+</script>
+</html>
