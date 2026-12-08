@@ -1,0 +1,287 @@
+{
+ "version": 1,
+ "character": "walker_fsps",
+ "note": "실험 1 역할표(추가 실험 조건 E 24편 포함). 120편 모두 role=move · ground_align=true(11-02 걷기 · 달리기 제작 클립과 같은 값). 수용 기록은 쓰지 않는다.",
+ "clips": {
+  "walker_walk_A_r1": {
+   "role": "move",
+   "source": "walker_walk_A_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_A_r2": {
+   "role": "move",
+   "source": "walker_walk_A_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_A_r3": {
+   "role": "move",
+   "source": "walker_walk_A_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_A_r4": {
+   "role": "move",
+   "source": "walker_walk_A_r4",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_B_r1": {
+   "role": "move",
+   "source": "walker_walk_B_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_B_r2": {
+   "role": "move",
+   "source": "walker_walk_B_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_B_r3": {
+   "role": "move",
+   "source": "walker_walk_B_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_B_r4": {
+   "role": "move",
+   "source": "walker_walk_B_r4",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_C_r1": {
+   "role": "move",
+   "source": "walker_walk_C_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_C_r2": {
+   "role": "move",
+   "source": "walker_walk_C_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_C_r3": {
+   "role": "move",
+   "source": "walker_walk_C_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_C_r4": {
+   "role": "move",
+   "source": "walker_walk_C_r4",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_D_r1": {
+   "role": "move",
+   "source": "walker_walk_D_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_D_r2": {
+   "role": "move",
+   "source": "walker_walk_D_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_D_r3": {
+   "role": "move",
+   "source": "walker_walk_D_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_D_r4": {
+   "role": "move",
+   "source": "walker_walk_D_r4",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_E_r1": {
+   "role": "move",
+   "source": "walker_walk_E_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_E_r2": {
+   "role": "move",
+   "source": "walker_walk_E_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_E_r3": {
+   "role": "move",
+   "source": "walker_walk_E_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_walk_E_r4": {
+   "role": "move",
+   "source": "walker_walk_E_r4",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_A_r1": {
+   "role": "move",
+   "source": "walker_run_A_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_A_r2": {
+   "role": "move",
+   "source": "walker_run_A_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_A_r3": {
+   "role": "move",
+   "source": "walker_run_A_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_A_r4": {
+   "role": "move",
+   "source": "walker_run_A_r4",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_B_r1": {
+   "role": "move",
+   "source": "walker_run_B_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_B_r2": {
+   "role": "move",
+   "source": "walker_run_B_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_B_r3": {
+   "role": "move",
+   "source": "walker_run_B_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_B_r4": {
+   "role": "move",
+   "source": "walker_run_B_r4",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_C_r1": {
+   "role": "move",
+   "source": "walker_run_C_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_C_r2": {
+   "role": "move",
+   "source": "walker_run_C_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_C_r3": {
+   "role": "move",
+   "source": "walker_run_C_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_C_r4": {
+   "role": "move",
+   "source": "walker_run_C_r4",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_D_r1": {
+   "role": "move",
+   "source": "walker_run_D_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_D_r2": {
+   "role": "move",
+   "source": "walker_run_D_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_D_r3": {
+   "role": "move",
+   "source": "walker_run_D_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_D_r4": {
+   "role": "move",
+   "source": "walker_run_D_r4",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_E_r1": {
+   "role": "move",
+   "source": "walker_run_E_r1",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_E_r2": {
+   "role": "move",
+   "source": "walker_run_E_r2",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_E_r3": {
+   "role": "move",
+   "source": "walker_run_E_r3",
+   "bake": {
+    "ground_align": true
+   }
+  },
+  "walker_run_E_r4": {
+   "role": "move",
+   "source": "walker_run_E_r4",
+   "bake": {
+    "ground_align": true
+   }
+  }
+ }
+}

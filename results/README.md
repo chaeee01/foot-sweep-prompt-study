@@ -12,6 +12,7 @@
 | `../analysis/fig_sweep.py` · `../figures/` | 분포 그림 스크립트와 그림 |
 | `exp2_unity.csv` | 실험 2: 유니티에서 잰 값. 영상 × 이동 속도 6단계 × 두 발, 1152행 |
 | `../analysis/exp2.py` · `exp2.md` | 실험 2의 표와 그림 3을 만드는 스크립트와 결과 |
+| `../exp1/` | 실험 1과 조건 E의 생성 · 처리 스크립트와 캐릭터 설정 |
 | `../exp2/` | 실험 2의 내보내기 스크립트와 유니티 측정 스크립트 |
 | `exp1_extra.csv` | 실험 1 추가 확인: 영상별 도입부 길이와 손목 높이, 96행 |
 | `../analysis/exp1_extra.py` · `exp1_extra.md` · `dump_joints_blender.py` | 추가 확인의 계산 스크립트와 결과, FBX에서 관절 위치를 뽑는 Blender 스크립트 |

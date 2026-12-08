@@ -91,6 +91,7 @@ listener 달리기의 대푯값(두 발 가운데 0에 가까운 쪽)은 −0.00
 | 고정 부분 6개 · 요인 문장 · 조건 조합 | 완료 (2026-12-04) | `prompts/` |
 | 프롬프트 시트 96행 | 완료 (2026-12-04) | `prompts/sheet_96.csv` |
 | 실험 1 측정 | 완료: 96 / 96편 (2026-12-05) | [`results/`](results/README.md) |
+| 생성 · 처리 스크립트와 설정 | 완료 | [`exp1/`](exp1/README.md) |
 | 분석 스크립트와 그림 | 완료 (2026-12-05) | [`analysis/`](analysis/anova.md), [`figures/`](figures/fig2_sweep_by_condition.svg) |
 | 실험 2: 유니티 측정 | 완료 (2026-12-07) | [`exp2/`](exp2/), [`analysis/exp2.md`](analysis/exp2.md) |
 | 실험 3: 사람 판정 | 평가자 1명 완료 (2026-12-08). 두 번째 평가자는 하지 않음 | [`exp3/`](exp3/), [`analysis/exp3.md`](analysis/exp3.md) |

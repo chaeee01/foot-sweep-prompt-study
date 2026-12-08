@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "character": "stalker_fsps",
+ "rig_sample": "stalker_apose_02",
+ "rig_dir": "06_rig/stalker_apose_02",
+ "blend": "transferred.blend",
+ "rest_pose": "rest_pose.json",
+ "keyframe": 36,
+ "verdict": "실험 1(foot-sweep-prompt-study)용 — 제작 캐릭터 stalker 의 채택 리그를 그대로 쓴다. 역할표 · FBX 출력만 분리.",
+ "date": "2026-12-04",
+ "bake": {}
+}

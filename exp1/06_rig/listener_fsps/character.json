@@ -1,0 +1,14 @@
+{
+ "version": 2,
+ "character": "listener_fsps",
+ "rig_sample": "listener_apose_06_wfixc",
+ "rig_dir": "06_rig/listener_apose_06_wfixc",
+ "blend": "transferred.blend",
+ "rest_pose": "rest_pose.json",
+ "keyframe": 168,
+ "verdict": "실험 1(foot-sweep-prompt-study)용 — 제작 캐릭터 listener 의 채택 리그를 그대로 쓴다. 역할표 · FBX 출력만 분리.",
+ "date": "2026-12-04",
+ "bake": {
+  "fallback_height": null
+ }
+}
