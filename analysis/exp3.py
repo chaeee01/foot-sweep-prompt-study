@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """실험 3: 사람 판정과 자동 검수의 비교.
 
-사용: python analysis/exp3.py exp3/ratings/rater1.csv [rater2.csv] > analysis/exp3.md
+사용: python analysis/exp3.py exp3/ratings/rater1.csv [rater2.csv ...] > analysis/exp3.md
 입력: 평가 화면이 저장한 CSV (rater, idx, video, dup, answer, sec, at), exp3/key.csv, results/exp1_clips.csv, results/exp2_unity.csv
 """
 import collections
@@ -87,9 +87,21 @@ for name, ans, dups, rows in raters:
         for s, c, a in odd:
             print(f"| `{c}` | {s:.3f} | {D[c]:.1f} | {'사용 가능' if a == 'usable' else '사용 불가'} |")
     print()
-if len(raters) == 2:
-    (n1, a1, _, _), (n2, a2, _, _) = raters
-    cs = sorted(set(a1) & set(a2)); x = [a1[c] for c in cs]; y = [a2[c] for c in cs]
-    print(f"## 평가자 간 일치\n\n- {len(cs)}편 중 {sum(p == q for p, q in zip(x, y))}편 일치, 코헨의 카파 {kappa(x, y):.2f}")
+if len(raters) >= 2:
+    print("## 평가자 간 일치\n")
+    print("| 평가자 쌍 | 전체 96편 일치 | 코헨의 카파 | 걷기 48편 일치 | 코헨의 카파 |\n|---|---|---|---|---|")
+    for i in range(len(raters)):
+        for j in range(i + 1, len(raters)):
+            (n1, a1, _, _), (n2, a2, _, _) = raters[i], raters[j]
+            out = []
+            for cs in (sorted(set(a1) & set(a2)), sorted(c for c in set(a1) & set(a2) if E[c]["action"] == "walk")):
+                x = [a1[c] for c in cs]; y = [a2[c] for c in cs]
+                out += [str(sum(p == q for p, q in zip(x, y))), f"{kappa(x, y):.2f}"]
+            print(f"| {n1} · {n2} | " + " | ".join(out) + " |")
+    print("\n### 자동 검수 등급별로 각 평가자가 사용 가능으로 판정한 편수\n")
+    print("| 자동 검수 (편수) | " + " | ".join(r[0] for r in raters) + " |\n|---|" + "---|" * len(raters))
+    for v, vn in VERD:
+        cs = [c for c in raters[0][1] if E[c]["g4_verdict"] == v]
+        print(f"| {vn} ({len(cs)}) | " + " | ".join(str(sum(r[1][c] == "usable" for c in cs)) for r in raters) + " |")
 else:
     print("평가자가 1명이므로 평가자 간 일치도는 계산하지 않았습니다.")
